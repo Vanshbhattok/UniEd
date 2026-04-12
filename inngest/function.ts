@@ -46,34 +46,25 @@ export const translator = inngest.createFunction(
       event.data as translatorParams;
 
     const translatedText = await step.run("Save the translations", async () => {
-      try {
-        const translatedText = await translateText(
-          text,
-          sourceLangName,
-          targetLangName
-        );
-        return translatedText;
-      } catch (error) {
-        console.log(error);
-      }
+      const translatedText = await translateText(
+        text,
+        sourceLangName,
+        targetLangName
+      );
+      return translatedText;
     });
 
     const Saved = await step.run("Save the translations", async () => {
-      try {
-        await addDoc(collection(db, "translations"), {
-          translatedText,
-          sourceLangName,
-          targetLangName,
-          originalText: text,
-          userId: userId,
-          selectedLanguage: selectedLanguage,
-          createdAt: Timestamp.now(),
-        });
-        return true;
-      } catch (error) {
-        console.log(error);
-        return false;
-      }
+      await addDoc(collection(db, "translations"), {
+        translatedText,
+        sourceLangName,
+        targetLangName,
+        originalText: text,
+        userId: userId,
+        selectedLanguage: selectedLanguage,
+        createdAt: Timestamp.now(),
+      });
+      return true;
     });
 
     return {

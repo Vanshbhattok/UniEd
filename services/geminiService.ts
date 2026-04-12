@@ -124,8 +124,8 @@ export const translateText = async (
       contents: prompt,
     });
     return (response.text ?? "").trim();
-  } catch (error) {
+  } catch (error: any) {
     console.error("Error translating text:", error);
-    throw new Error("Failed to translate text. Please try again.");
+    throw new Error("Gemini API Error: " + (error?.message || JSON.stringify(error)));
   }
 };
