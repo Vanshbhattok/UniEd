@@ -1,4 +1,4 @@
-"use server";
+
 
 import { doc, getDoc, setDoc, updateDoc } from "firebase/firestore";
 
