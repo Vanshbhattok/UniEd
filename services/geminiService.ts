@@ -96,16 +96,13 @@ export const generateLesson = async (
       },
     });
 
-    // console.log(response)
-
     const jsonText = response.text?.trim();
-    const lessonData = JSON.parse(jsonText || "");
+    if (!jsonText) throw new Error("Received empty text from Gemini");
+    const lessonData = JSON.parse(jsonText);
     return lessonData as LessonPlan;
-  } catch (error) {
+  } catch (error: any) {
     console.error("Error generating lesson:", error);
-    throw new Error(
-      "Failed to generate lesson plan from AI. Please check your API key and try again."
-    );
+    throw new Error("Gemini API Error: " + (error?.message || JSON.stringify(error)));
   }
 };
 
