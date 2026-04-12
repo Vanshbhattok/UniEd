@@ -14,31 +14,21 @@ export const lessongenerator = inngest.createFunction(
       event.data as lessongeneratorParams;
 
     const plan = await step.run("Generate Lession", async () => {
-      try {
-        const plan = await generateLesson(topic, proficiency, selectedLanguage);
-        return plan;
-      } catch (error) {
-        console.log(error);
-        return null;
-      }
+      const plan = await generateLesson(topic, proficiency, selectedLanguage);
+      return plan;
     });
 
     const Saved = await step.run("Save the Lession", async () => {
-      try {
-        if (!plan) throw new NonRetriableError("No lesson plan generated");
-        await addDoc(collection(db, "lessons"), {
-          language: selectedLanguage,
-          proficiency: proficiency,
-          topic: topic,
-          lessonPlan: plan,
-          userId: userId,
-          createdAt: Timestamp.now(),
-        });
-        return true;
-      } catch (error) {
-        console.log(error);
-        return false;
-      }
+      if (!plan) throw new NonRetriableError("No lesson plan generated");
+      await addDoc(collection(db, "lessons"), {
+        language: selectedLanguage,
+        proficiency: proficiency,
+        topic: topic,
+        lessonPlan: plan,
+        userId: userId,
+        createdAt: Timestamp.now(),
+      });
+      return true;
     });
 
     return {
