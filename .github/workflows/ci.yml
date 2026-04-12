@@ -25,3 +25,6 @@ jobs:
 
       - name: Type checking
         run: npm run typecheck
+
+      - name: Build Verification
+        run: npm run build
